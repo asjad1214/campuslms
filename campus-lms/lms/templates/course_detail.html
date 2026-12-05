@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ course['title'] }}{% endblock %}
+{% block content %}
+<h1>{{ course['code'] }} - {{ course['title'] }}</h1>
+<p>Taught by {{ course['teacher'] }}</p>
+<p>{{ course['description'] }}</p>
+{% if g.user['role'] == 'student' and not enrolled %}
+<form method="post" action="{{ url_for('courses.enroll', course_id=course['id']) }}"><button class="primary">Enroll</button></form>
+{% endif %}
+
+<h2>Announcements</h2>
+{% for a in announcements %}
+<div class="card"><strong>{{ a['title'] }}</strong> <small>by {{ a['author'] }}, {{ a['created_at'] }}</small>
+  <div>{{ a['body']|safe }}</div></div>
+{% else %}<p>No announcements yet.</p>{% endfor %}
+{% if g.user['role'] in ('teacher', 'admin') %}
+<form method="post" action="{{ url_for('courses.announce', course_id=course['id']) }}">
+  <input name="title" placeholder="Title" required>
+  <textarea name="body" rows="4" placeholder="Message (basic HTML allowed)" required></textarea>
+  <button class="primary">Post announcement</button>
+</form>
+{% endif %}
+
+<h2>Assignments</h2>
+<table>
+  <tr><th>Title</th><th>Due</th><th>Points</th></tr>
+  {% for a in assignments %}
+  <tr><td><a href="{{ url_for('assignments.detail', assignment_id=a['id']) }}">{{ a['title'] }}</a></td><td>{{ a['due_date'] }}</td><td>{{ a['max_points'] }}</td></tr>
+  {% else %}<tr><td colspan="3">No assignments yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

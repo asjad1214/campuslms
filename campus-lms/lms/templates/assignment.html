@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ assignment['title'] }}</h1>
+<p>{{ assignment['course_title'] }} - due {{ assignment['due_date'] }} - {{ assignment['max_points'] }} points</p>
+{% if submission %}
+<div class="card">Submitted <strong>{{ submission['filename'] }}</strong> on {{ submission['submitted_at'] }}.
+  Grade: {{ submission['grade'] if submission['grade'] is not none else 'not graded yet' }}</div>
+{% endif %}
+{% if g.user['role'] == 'student' %}
+<form method="post" action="{{ url_for('assignments.submit', assignment_id=assignment['id']) }}" enctype="multipart/form-data">
+  <input type="file" name="work" required>
+  <button class="primary">Upload work</button>
+</form>
+{% else %}
+<p><a href="{{ url_for('assignments.submissions', assignment_id=assignment['id']) }}">View submissions</a> |
+   <a href="{{ url_for('assignments.export', assignment_id=assignment['id']) }}">Export grades (CSV)</a></p>
+{% endif %}
+{% endblock %}

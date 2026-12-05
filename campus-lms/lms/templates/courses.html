@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>Courses</h1>
+<form method="get"><input name="q" placeholder="Search by title or code" value="{{ q }}"><button class="primary">Search</button></form>
+<table>
+  <tr><th>Code</th><th>Title</th><th>Teacher</th></tr>
+  {% for c in courses %}
+  <tr><td>{{ c['code'] }}</td><td><a href="{{ url_for('courses.detail', course_id=c['id']) }}">{{ c['title'] }}</a></td><td>{{ c['teacher'] }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">No courses found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

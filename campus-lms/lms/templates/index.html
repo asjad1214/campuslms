@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome to Campus LMS</h1>
+<p>Browse your courses, hand in assignments and follow announcements from your teachers.</p>
+{% if not g.user %}<p><a href="{{ url_for('auth.login') }}">Sign in</a> or <a href="{{ url_for('auth.register') }}">create an account</a>.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Preferences</h1>
+<form method="post">
+  <label>Theme<br><select name="theme"><option {{ 'selected' if prefs['theme']=='light' }}>light</option><option {{ 'selected' if prefs['theme']=='dark' }}>dark</option></select></label><br>
+  <label>Rows per page<br><input name="page_size" type="number" value="{{ prefs['page_size'] }}"></label><br>
+  <button class="primary">Save</button>
+</form>
+{% endblock %}

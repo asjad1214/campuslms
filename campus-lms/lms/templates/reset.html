@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Enter reset code</h1>
+<form method="post">
+  <label>Code<br><input name="token" required></label><br>
+  <label>New password<br><input name="password" type="password" required></label><br>
+  <button class="primary">Update password</button>
+</form>
+{% endblock %}
