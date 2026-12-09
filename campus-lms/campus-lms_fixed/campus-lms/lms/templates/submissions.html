@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Submissions</h1>
+<table>
+  <tr><th><a href="?sort=student">Student</a></th><th>File</th><th><a href="?sort=submitted_at">Submitted</a></th><th><a href="?sort=grade">Grade</a></th><th></th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r['student'] }}</td>
+      <td><a href="{{ url_for('files.download', name=r['filename']) }}">{{ r['filename'] }}</a></td>
+      <td>{{ r['submitted_at'] }}</td><td>{{ r['grade'] if r['grade'] is not none else '-' }}</td>
+      <td><form method="post" action="{{ url_for('assignments.grade', submission_id=r['id']) }}">
+        <input name="grade" type="number" min="0" max="100" style="width:70px"><button>Save</button></form></td></tr>
+  {% else %}<tr><td colspan="5">Nothing submitted yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

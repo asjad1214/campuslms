@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Import a course syllabus</h1>
+<p>Upload a YAML syllabus file or give a link to one.</p>
+<form method="post" enctype="multipart/form-data">
+  <input type="hidden" name="source" value="file">
+  <input type="file" name="syllabus" required>
+  <button class="primary">Import file</button>
+</form>
+<form method="post">
+  <input type="hidden" name="source" value="url">
+  <input name="url" placeholder="https://example.edu/syllabus.yaml" required>
+  <button class="primary">Import from link</button>
+</form>
+{% endblock %}

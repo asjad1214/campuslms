@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus LMS{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; background: #f9fafb; }
+    nav { background: #1e3a5f; color: #fff; padding: 12px 24px; display: flex; gap: 18px; align-items: center; }
+    nav a, nav button { color: #fff; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+    nav .spacer { flex: 1; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e5e7eb; }
+    .flash { background: #eff6ff; border: 1px solid #bfdbfe; padding: 8px 12px; margin-bottom: 12px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; padding: 14px 18px; margin-bottom: 14px; }
+    input, textarea, select { padding: 6px; margin: 4px 0 10px; width: 100%; max-width: 380px; box-sizing: border-box; }
+    button.primary { background: #1e3a5f; color: #fff; padding: 7px 16px; border: 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+<nav>
+  <strong>Campus LMS</strong>
+  <a href="{{ url_for('courses.index') }}">Courses</a>
+  {% if g.user %}
+    {% if g.user['role'] in ('teacher', 'admin') %}<a href="{{ url_for('courses.import_course') }}">Import syllabus</a>{% endif %}
+    {% if g.user['role'] == 'admin' %}<a href="{{ url_for('admin.dashboard') }}">Admin</a>{% endif %}
+    <a href="{{ url_for('files.preferences') }}">Preferences</a>
+    <span class="spacer"></span>
+    <span>{{ g.user['full_name'] }}</span>
+    <form action="{{ url_for('auth.logout') }}" method="post" style="margin:0"><button>Sign out</button></form>
+  {% else %}
+    <span class="spacer"></span>
+    <a href="{{ url_for('auth.login') }}">Sign in</a>
+    <a href="{{ url_for('auth.register') }}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
